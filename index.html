@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Family Expense Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263b65;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3159a5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #e8eef9;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 22px;
+            color: #176b43;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Family Expense Tracker</h1>
+    <p>Manage Your Family Expenses Easily</p>
+
+    <h2>Add New Expense</h2>
+
+    <form method="POST">
+        <input type="text" name="expense_name"
+               placeholder="Expense Name" required>
+
+        <input type="number" name="amount"
+               placeholder="Amount" step="0.01" min="0.01" required>
+
+        <input type="text" name="person"
+               placeholder="Who Spent?" required>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Your Expenses</h2>
+
+    <table>
+        <tr>
+            <th>Expense</th>
+            <th>Amount</th>
+            <th>Person</th>
+        </tr>
+
+        {% for item in expenses %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>₹{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="total">
+        Total: ₹{{ "%.2f"|format(total) }}
+    </div>
+
+</div>
+</body>
+</html>
